@@ -31,7 +31,7 @@ All evaluations use 996-question caps from standard test/validation splits (see 
 |---------|-------|----------:|--------:|---:|---:|----------:|-------:|----------:|-------------:|-----------|
 | NQ | test[-996:] | 996 | 37.65% | 23.90% | 36.03% | 34.95% | 45.37% | 1.98 | 47.2% | 11059310 |
 | HotpotQA | val[:996] | 996 | 47.09% | 38.96% | 51.29% | 52.49% | 54.97% | 3.29 | 99.0% | 11065181 |
-| MuSiQue | val[:996] | 996 | — | — | — | — | — | — | — | 11080713 |
+| MuSiQue | val[:996] | 996 | 35.64% | 26.41% | 35.65% | 34.88% | 40.56% | 3.27 | 99.8% | 11080713 |
 | CWQ | test[:996] | 996 | — | — | — | — | — | — | — | — |
 | TriviaQA | val[:996] | 996 | — | — | — | — | — | — | — | — |
 | FRAMES | test (full) | 824 | — | — | — | — | — | — | — | — |
@@ -62,11 +62,20 @@ All evaluations use 996-question caps from standard test/validation splits (see 
 | M3 | 86 | 74.9% |
 | M4 | 6 | 29.8% |
 
+#### MuSiQue (996 questions)
+
+| Mechanism | Count | F1 |
+|-----------|------:|---:|
+| M1 — single-step retrieval | 822 | 36.0% |
+| M2 — multi-step retrieval | 158 | 33.1% |
+| M3 | 10 | 45.3% |
+| M4 | 6 | 43.8% |
+
 ### Notes
 
-- The checkpoint was trained on HotpotQA, which explains the higher accuracy on that dataset (47.1%) vs. NQ (37.7%).
-- Multi-step routing is near-universal on HotpotQA (99%) and selective on NQ (47%), consistent with the router learning the training distribution.
-- M2 outperforms M1 on NQ (43.3% vs. 35.6% F1), suggesting the multi-step mechanism generalises to single-hop questions as well.
+- The checkpoint was trained on HotpotQA, which explains the higher accuracy on that dataset (47.1%) vs. NQ (37.7%) and MuSiQue (35.6%).
+- Multi-step routing is near-universal on HotpotQA (99%) and MuSiQue (99.8%), but selective on NQ (47%), consistent with the router learning the training distribution.
+- M2 outperforms M1 on NQ (43.3% vs. 35.6% F1), but underperforms on MuSiQue (33.1% vs. 36.0%), suggesting the multi-step mechanism does not fully generalise to MuSiQue's harder compositional structure.
 - M3 on HotpotQA achieves the highest F1 of any mechanism (74.9%) on a relatively small slice (86 questions).
 
 ---
