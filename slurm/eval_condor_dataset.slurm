@@ -8,7 +8,7 @@
 #SBATCH --cpus-per-task=16
 #SBATCH --gres=gpu:L40S:1
 #SBATCH --mem=192G
-#SBATCH --time=6:00:00
+#SBATCH --time=12:00:00
 #SBATCH --output=/home/jgibson2/projects/adaptive_rag/log/slurm_logs/%j_eval_condor_%x.out
 #SBATCH --error=/home/jgibson2/projects/adaptive_rag/log/slurm_logs/%j_eval_condor_%x.err
 #SBATCH --mail-type=BEGIN,END,FAIL
@@ -39,10 +39,15 @@ export OPENAI_API_KEY="${OPENAI_API_KEY}"
 export CONDOR_AGENT_MODEL="${CONDOR_AGENT_MODEL:-google/gemini-2.5-flash-lite}"
 export CUDA_VISIBLE_DEVICES=0
 export DISABLE_FLASH_ATTN_TRITON_CE=1
+export PYTHONUNBUFFERED=1
 
 # Job-specific Ray temp dir to avoid stale /tmp/ray permission conflicts on requeue
 export RAY_TMPDIR=/tmp/ray_${SLURM_JOB_ID}
 mkdir -p ${RAY_TMPDIR}
+
+# Redirect HF datasets cache to /tmp to avoid filling quota on /data/user_data
+export HF_DATASETS_CACHE=/tmp/hf_datasets_${SLURM_JOB_ID}
+mkdir -p ${HF_DATASETS_CACHE}
 
 # ── Retrieval server ──────────────────────────────────────────────────────────
 export RETRIEVER_ROOT=/data/user_data/jgibson2/condor/retriever

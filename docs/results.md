@@ -32,7 +32,7 @@ All evaluations use 996-question caps from standard test/validation splits (see 
 | NQ | test[-996:] | 996 | 37.65% | 23.90% | 36.03% | 34.95% | 45.37% | 1.98 | 47.2% | 11059310 |
 | HotpotQA | val[:996] | 996 | 47.09% | 38.96% | 51.29% | 52.49% | 54.97% | 3.29 | 99.0% | 11065181 |
 | MuSiQue | val[:996] | 996 | 35.64% | 26.41% | 35.65% | 34.88% | 40.56% | 3.27 | 99.8% | 11080713 |
-| CWQ | test[:996] | 996 | — | — | — | — | — | — | — | — |
+| CWQ | test[:996] | 996 | 34.94% | 24.00% | 36.79% | 37.32% | 44.04% | 3.16 | 99.0% | 11188271 |
 | TriviaQA | val[:996] | 996 | — | — | — | — | — | — | — | — |
 | FRAMES | test (full) | 824 | — | — | — | — | — | — | — | — |
 | KILT-NQ | val[:996] | 996 | — | — | — | — | — | — | — | — |
@@ -70,6 +70,15 @@ All evaluations use 996-question caps from standard test/validation splits (see 
 | M2 — multi-step retrieval | 158 | 33.1% |
 | M3 | 10 | 45.3% |
 | M4 | 6 | 43.8% |
+
+#### CWQ (996 questions)
+
+| Mechanism | Count | F1 |
+|-----------|------:|---:|
+| M1 — single-step retrieval | 889 | 37.7% |
+| M2 — multi-step retrieval | 87 | 29.2% |
+| M3 | 17 | 29.8% |
+| M4 | 3 | 38.9% |
 
 ### Notes
 

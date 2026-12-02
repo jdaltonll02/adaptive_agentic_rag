@@ -56,7 +56,7 @@ def _normalize_answers(answers) -> list:
 def make_map_fn(split: str):
     def process_fn(example, idx):
         question_raw = example.get("question", "")
-        answers_raw = example.get("answers", [])
+        answers_raw = example.get("answer", [])
         ground_truth = _normalize_answers(answers_raw)
         mechanism_label = _oracle_mechanism(question_raw)
         return {
